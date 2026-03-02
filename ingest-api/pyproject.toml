@@ -1,0 +1,18 @@
+[project]
+name = "ingest-api"
+version = "0.1.0"
+description = "Lab ingestion API for normalized security events"
+requires-python = ">=3.10"
+dependencies = [
+  "Flask==3.0.3",
+  "pydantic==2.7.4",
+  "PyYAML==6.0.2",
+  "requests==2.32.3",
+  "python-dateutil==2.9.0.post0",
+  "orjson==3.10.6",
+  "structlog==24.4.0",
+  "gunicorn==22.0.0",
+]
+
+[tool.pytest.ini_options]
+addopts = "-q"

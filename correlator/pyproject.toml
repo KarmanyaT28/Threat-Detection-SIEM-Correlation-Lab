@@ -1,0 +1,15 @@
+[project]
+name = "correlator"
+version = "0.1.0"
+description = "Rule-based correlation engine for normalized security events (lab)"
+requires-python = ">=3.10"
+dependencies = [
+  "PyYAML==6.0.2",
+  "pydantic==2.7.4",
+  "requests==2.32.3",
+  "orjson==3.10.6",
+  "structlog==24.4.0",
+]
+
+[project.scripts]
+correlator = "src.main:main"

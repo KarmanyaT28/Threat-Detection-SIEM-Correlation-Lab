@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingest-api
+  namespace: lab-detect
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: ingest-api}
+  template:
+    metadata:
+      labels: {app: ingest-api}
+    spec:
+      containers:
+        - name: ingest-api
+          image: ingest-api:lab
+          ports:
+            - containerPort: 8080
+          env:
+            - name: CFG_PATH
+              value: /app/config/config.yaml

@@ -1,0 +1,22 @@
+id: "RULE-003"
+name: "Suspicious sudo usage burst"
+description: "Detect many sudo commands from a non-admin account within a short period."
+severity: "medium"
+mitre_attack:
+  tactic: "Privilege Escalation"
+  technique: "Sudo and Sudo Caching"
+  technique_id: "T1548.003"
+sources:
+  - product: "linux"
+    category: "auth"
+match:
+  message_contains: "sudo"
+group_by:
+  - "user.name"
+window:
+  seconds: 300
+threshold:
+  count: 6
+enrichment:
+  add_fields:
+    alert.reason: "Repeated sudo usage detected"

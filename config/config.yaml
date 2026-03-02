@@ -1,0 +1,49 @@
+app:
+  env: "lab"
+  log_level: "INFO"
+  timezone: "UTC"
+
+ingest_api:
+  host: "0.0.0.0"
+  port: 8080
+  max_payload_bytes: 5242880  # 5 MB
+  request_id_header: "X-Request-Id"
+
+normalization:
+  # Example mappings for Windows Event IDs and Linux auth messages
+  windows_eventid_map:
+    "4625": "authentication_failure"
+    "4624": "authentication_success"
+    "4672": "privileged_logon"
+  linux_auth_keywords:
+    - "Failed password"
+    - "Accepted password"
+    - "sudo"
+    - "session opened"
+
+outputs:
+  elastic:
+    enabled: true
+    url: "http://elasticsearch:9200"
+    index_events: "lab-events"
+    index_alerts: "lab-alerts"
+    bulk_flush_bytes: 262144  # 256 KB
+    bulk_flush_interval_ms: 1500
+  splunk_hec:
+    enabled: false
+    url: "https://splunk.example:8088/services/collector"
+    token: "REPLACE_ME"
+    verify_tls: true
+  s3:
+    enabled: false
+    bucket: "lab-log-archive"
+    prefix: "raw/"
+    region: "us-east-1"
+
+correlator:
+  enabled: true
+  poll_interval_seconds: 2
+  state_backend: "sqlite"
+  sqlite_path: "/data/correlator_state.sqlite"
+  rules_path: "/app/rules"
+  alert_suppression_seconds: 120

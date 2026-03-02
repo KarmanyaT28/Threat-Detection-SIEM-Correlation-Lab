@@ -1,0 +1,23 @@
+id: "RULE-001"
+name: "Windows brute-force authentication failures"
+description: "Detect high-rate 4625 failures by user or source IP in a time window."
+severity: "high"
+mitre_attack:
+  tactic: "Credential Access"
+  technique: "Brute Force"
+  technique_id: "T1110"
+sources:
+  - product: "windows"
+    category: "security"
+match:
+  event_type: "authentication_failure"
+group_by:
+  - "src.ip"
+  - "user.name"
+window:
+  seconds: 120
+threshold:
+  count: 8
+enrichment:
+  add_fields:
+    alert.reason: "Multiple failed logons (4625) in short window"

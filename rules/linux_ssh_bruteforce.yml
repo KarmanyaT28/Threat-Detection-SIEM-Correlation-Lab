@@ -1,0 +1,22 @@
+id: "RULE-002"
+name: "Linux SSH brute-force (Failed password)"
+description: "Detect repeated SSH failed password attempts per IP in a time window."
+severity: "high"
+mitre_attack:
+  tactic: "Credential Access"
+  technique: "Brute Force"
+  technique_id: "T1110"
+sources:
+  - product: "linux"
+    category: "auth"
+match:
+  message_contains: "Failed password"
+group_by:
+  - "src.ip"
+window:
+  seconds: 180
+threshold:
+  count: 10
+enrichment:
+  add_fields:
+    alert.reason: "Multiple SSH failures in short window"
